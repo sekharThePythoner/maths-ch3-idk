@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class XII Mathematics Project — Matrices (Handwritten A4 Edition)</title>
+
+  <!-- Google Fonts: 6 Distinct Handwriting Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for LaTeX Mathematical Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --hand-font: 'Kalam', cursive;
+      --ink-color: #1a3a8a;
+      --ink-heading: #0f2560;
+      --ink-muted: #3b5399;
+      --paper-bg: #ffffff;
+      --base-size: 15.5px;
+      --line-height: 1.65;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #111827;
+    }
+
+    /* Floating Non-Printing Control Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      padding: 10px 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn.active {
+      background: #3b82f6;
+      border-color: #60a5fa;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-print {
+      background: #10b981;
+      border-color: #34d399;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 6px 13px;
+    }
+
+    .btn-print:hover {
+      background: #059669;
+    }
+
+    .ink-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+    }
+
+    select.nav-select {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    select.nav-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* A4 Paper Container */
+    .pages-container {
+      padding: 24px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--paper-bg);
+      color: var(--ink-color);
+      font-family: var(--hand-font);
+      font-size: var(--base-size);
+      line-height: var(--line-height);
+      padding: 16mm 17mm 16mm 21mm;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Paper Styles */
+    .paper-white .a4-page {
+      background-color: #ffffff;
+      background-image: none;
+    }
+
+    .paper-margin .a4-page {
+      background-color: #ffffff;
+      background-image: linear-gradient(to right, transparent 16mm, rgba(220, 38, 38, 0.35) 16mm, rgba(220, 38, 38, 0.35) 16.4mm, transparent 16.4mm);
+    }
+
+    .paper-ruled .a4-page {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, transparent 16mm, rgba(220, 38, 38, 0.38) 16mm, rgba(220, 38, 38, 0.38) 16.4mm, transparent 16.4mm),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(59, 130, 246, 0.16) 27px, rgba(59, 130, 246, 0.16) 28px);
+      background-position: 0 0, 0 18mm;
+    }
+
+    .paper-dotted .a4-page {
+      background-color: #ffffff;
+      background-image: radial-gradient(rgba(100, 116, 139, 0.25) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .paper-ruled .a4-page.title-page,
+    .paper-margin .a4-page.title-page {
+      background-image: none;
+      padding: 13mm 15mm;
+    }
+
+    .a4-page.title-page {
+      padding: 12mm 14mm;
+    }
+
+    /* Running Header & Footer */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.78em;
+      color: var(--ink-muted);
+      border-bottom: 1.5px dashed rgba(30, 58, 138, 0.25);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8em;
+      color: var(--ink-muted);
+      border-top: 1.5px dashed rgba(30, 58, 138, 0.25);
+      padding-top: 5px;
+      margin-top: 12px;
+    }
+
+    .page-body {
+      flex: 1;
+    }
+
+    /* Typography & Human Accent */
+    h1, h2, h3, h4 {
+      color: var(--ink-heading);
+      margin-top: 0;
+      font-weight: 700;
+    }
+
+    .sec-title {
+      font-size: 1.48em;
+      margin: 2px 0 8px;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .sec-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      border-bottom: 2.2px solid var(--ink-heading);
+      border-radius: 50%;
+      transform: rotate(-0.4deg);
+    }
+
+    .sub-title {
+      font-size: 1.18em;
+      margin: 12px 0 5px;
+      color: var(--ink-heading);
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-decoration-thickness: 1.2px;
+      text-underline-offset: 3px;
+    }
+
+    p {
+      margin: 0 0 8px;
+      text-align: left;
+    }
+
+    ol, ul {
+      margin: 4px 0 8px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Natural Human Imperfection Mode */
+    .human-accent .sec-title {
+      transform: rotate(-0.35deg);
+    }
+    .human-accent .sub-title {
+      transform: rotate(0.2deg);
+    }
+    .human-accent .hand-box {
+      transform: rotate(-0.25deg);
+    }
+    .human-accent .viva-box {
+      transform: rotate(0.2deg);
+    }
+    .human-accent .math-block {
+      transform: rotate(-0.12deg);
+    }
+
+    /* KaTeX Integration with Ink Color */
+    .katex {
+      color: var(--ink-color) !important;
+      font-size: 1.02em !important;
+    }
+
+    .katex-display {
+      margin: 7px 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Hand-Drawn Boxes & Callouts */
+    .hand-box {
+      border: 2px solid var(--ink-color);
+      border-radius: 10px 14px 11px 13px / 13px 10px 14px 11px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      background: rgba(255, 255, 255, 0.72);
+      position: relative;
+    }
+
+    .viva-box {
+      border: 1.8px dashed var(--ink-heading);
+      border-left: 4.5px solid var(--ink-heading);
+      border-radius: 6px 12px 9px 7px;
+      padding: 8px 12px;
+      margin: 10px 0 4px;
+      background: rgba(239, 246, 255, 0.48);
+    }
+
+    .viva-header {
+      font-weight: 700;
+      font-size: 0.96em;
+      color: var(--ink-heading);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .case-box {
+      border: 2px solid var(--ink-heading);
+      border-radius: 12px 9px 14px 10px;
+      padding: 10px 13px;
+      margin: 8px 0;
+      background: rgba(255, 251, 235, 0.45);
+    }
+
+    .case-banner {
+      font-weight: 700;
+      font-size: 1.05em;
+      color: var(--ink-heading);
+      border-bottom: 1.8px dashed var(--ink-heading);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    /* Hand-Drawn Tables */
+    table.hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 0.92em;
+    }
+
+    table.hand-table caption {
+      font-weight: 700;
+      color: var(--ink-heading);
+      margin-bottom: 5px;
+      text-align: left;
+      font-size: 1.03em;
+    }
+
+    table.hand-table th,
+    table.hand-table td {
+      border: 1.5px solid var(--ink-color);
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.hand-table th {
+      background: rgba(30, 58, 138, 0.08);
+      color: var(--ink-heading);
+      font-weight: 700;
+    }
+
+    /* Quote & QED */
+    .quote-line {
+      font-style: italic;
+      padding-left: 12px;
+      border-left: 3px solid var(--ink-muted);
+      margin: 6px 0 10px;
+      color: var(--ink-heading);
+    }
+
+    .qed {
+      display: inline-block;
+      float: right;
+      font-weight: 700;
+      font-size: 0.95em;
+      color: var(--ink-heading);
+    }
+
+    .clear {
+      clear: both;
+    }
+
+    /* Naked-Hand Title Page Styling */
+    .title-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 270mm;
+      padding: 14mm 14mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title-svg-border {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      color: var(--ink-color);
+    }
+
+    .title-college {
+      font-size: 1.85em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-heading);
+      margin-bottom: 2px;
+    }
+
+    .title-place {
+      font-size: 1.08em;
+      font-weight: 600;
+      color: var(--ink-color);
+    }
+
+    .title-dept {
+      font-size: 1.05em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+      color: var(--ink-heading);
+    }
+
+    .title-main-heading {
+      font-size: 1.78em;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink-heading);
+      margin: 10px 0 6px;
+    }
+
+    .title-sub {
+      font-size: 1.06em;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .title-fulfill-box {
+      position: relative;
+      padding: 12px 18px;
+      margin: 10px auto;
+      max-width: 92%;
+      font-size: 0.96em;
+      font-weight: 600;
+      line-height: 1.45;
+      border: 2px solid var(--ink-heading);
+      border-radius: 14px 8px 16px 10px / 9px 15px 8px 14px;
+    }
+
+    .title-cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      width: 100%;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .title-card {
+      border: 2px solid var(--ink-color);
+      border-radius: 10px 15px 9px 14px / 14px 9px 15px 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .title-card-head {
+      font-weight: 700;
+      font-size: 1.06em;
+      color: var(--ink-heading);
+      border-bottom: 1.8px dashed var(--ink-heading);
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    .title-session-foot {
+      font-weight: 700;
+      font-size: 1.02em;
+      color: var(--ink-heading);
+      margin-top: 6px;
+    }
+
+    /* Editable Highlight */
+    [contenteditable="true"] {
+      outline: 1.5px dashed rgba(59, 130, 246, 0.45);
+      border-radius: 4px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px solid #2563eb;
+      background: rgba(239, 246, 255, 0.5);
+    }
+
+    /* Two-column math grid */
+    .math-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+      margin: 4px 0;
+    }
+
+    /* Print Styles for Exact A4 White Paper */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pages-container {
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+      .a4-page {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      [contenteditable="true"] {
+        outline: none !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 16px;
+      }
+      .title-cards-row,
+      .math-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="paper-white human-accent">
+
+  <!-- Interactive Control Bar (Hidden on Print) -->
+  <header class="toolbar no-print">
+    <div class="toolbar-group">
+      <span class="toolbar-label">Handwriting:</span>
+      <button class="btn active" data-font="'Kalam', cursive" style="font-family:'Kalam',cursive" onclick="setFont(this)">Kalam (Neat Pen)</button>
+      <button class="btn" data-font="'Caveat', cursive" style="font-family:'Caveat',cursive;font-size:14px" onclick="setFont(this)">Caveat (Flowing)</button>
+      <button class="btn" data-font="'Patrick Hand', cursive" style="font-family:'Patrick Hand',cursive" onclick="setFont(this)">Patrick Hand</button>
+      <button class="btn" data-font="'Indie Flower', cursive" style="font-family:'Indie Flower',cursive" onclick="setFont(this)">Indie Flower</button>
+      <button class="btn" data-font="'Architects Daughter', cursive" style="font-family:'Architects Daughter',cursive" onclick="setFont(this)">Architect</button>
+      <button class="btn" data-font="'Shadows Into Light', cursive" style="font-family:'Shadows Into Light',cursive" onclick="setFont(this)">Light Script</button>
+    </div>
+
+    <div class="toolbar-group">
+      <span class="toolbar-label">Ink:</span>
+      <button class="btn active" onclick="setInk(this, '#1a3a8a', '#0f2560', '#3b5399')"><span class="ink-dot" style="background:#1a3a8a"></span>Gel Blue</button>
+      <button class="btn" onclick="setInk(this, '#1d4ed8', '#1e3a8a', '#3b82f6')"><span class="ink-dot" style="background:#1d4ed8"></span>Ballpoint</button>
+      <button class="btn" onclick="setInk(this, '#1f2937', '#030712', '#4b5563')"><span class="ink-dot" style="background:#1f2937"></span>Black</button>
+      <button class="btn" onclick="setInk(this, '#065f46', '#064e3b', '#047857')"><span class="ink-dot" style="background:#065f46"></span>Teal</button>
+    </div>
+
+    <div class="toolbar-group">
+      <span class="toolbar-label">A4 Paper:</span>
+      <button class="btn active" onclick="setPaper(this, 'paper-white')">White A4</button>
+      <button class="btn" onclick="setPaper(this, 'paper-margin')">Margin Line</button>
+      <button class="btn" onclick="setPaper(this, 'paper-ruled')">Ruled</button>
+      <button class="btn" onclick="setPaper(this, 'paper-dotted')">Dotted</button>
+    </div>
+
+    <div class="toolbar-group">
+      <span class="toolbar-label">Size:</span>
+      <button class="btn" onclick="setSize(this, '14px', '1.52')">Compact</button>
+      <button class="btn active" onclick="setSize(this, '15.5px', '1.65')">Standard</button>
+      <button class="btn" onclick="setSize(this, '17px', '1.72')">Large</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn active" id="humanBtn" onclick="toggleHumanAccent(this)">Human Accent: ON</button>
+      <button class="btn" id="editBtn" onclick="toggleEditMode(this)">Edit Text: OFF</button>
+      <select class="nav-select" aria-label="Jump to section" onchange="jumpToPage(this.value)">
+        <option value="">Jump to Page...</option>
+        <option value="p1">Title Page (Hand-Drawn)</option>
+        <option value="p2">Declaration</option>
+        <option value="p3">Project Index &amp; Rubric</option>
+        <option value="p4">1. Introduction &amp; Definitions</option>
+        <option value="p5">2. Definitions (cont.) &amp; Table 1</option>
+        <option value="p6">3. Theorems 1–2</option>
+        <option value="p7">3. Theorems 3–5</option>
+        <option value="p8">4. Methods 1–5</option>
+        <option value="p9">4. Method 6 &amp; Problem 1</option>
+        <option value="p10">5.2 Problem 2 &amp; 5.3 Problem 3</option>
+        <option value="p11">5.4 Problem 4 (Decomposition)</option>
+        <option value="p12">5.5 Problem 5 &amp; Table 2</option>
+        <option value="p13">5.6 Case-Based Study (Assam EV)</option>
+        <option value="p14">6. Conclusion (Full A4 Page)</option>
+        <option value="p15">7. Bibliography</option>
+      </select>
+      <button class="btn btn-print" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast no-print"></div>
+
+  <main class="pages-container" id="docRoot">
+
+    <!-- ==================== PAGE 1: HAND-DRAWN TITLE PAGE ==================== -->
+    <section class="a4-page title-page" id="p1">
+      <div class="title-frame-wrap">
+        <!-- Hand-drawn double outer border & corner sketches -->
+        <svg class="title-svg-border" viewBox="0 0 794 1123" preserveAspectRatio="none" fill="none">
+          <!-- Outer hand-sketched frame -->
+          <path d="M 24 22 C 260 18, 530 24, 770 21 C 774 370, 769 750, 772 1100 C 520 1104, 270 1099, 22 1102 C 19 740, 25 380, 24 22 Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <!-- Inner hand-sketched double line -->
+          <path d="M 33 32 C 265 29, 525 34, 761 31 C 763 375, 760 745, 762 1091 C 515 1093, 275 1089, 31 1092 C 29 745, 34 385, 33 32 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="10 4 2 4" stroke-linecap="round" />
+          <!-- Hand-drawn corner flourishes -->
+          <path d="M 38 66 Q 42 40, 68 38 M 44 54 Q 48 44, 58 43" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 756 66 Q 752 40, 726 38 M 750 54 Q 746 44, 736 43" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 38 1057 Q 42 1083, 68 1085 M 44 1069 Q 48 1079, 58 1080" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 756 1057 Q 752 1083, 726 1085 M 750 1069 Q 746 1079, 736 1080" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div style="width:100%; margin-top: 8px;">
+          <div class="title-college">SRIKISHAN SARDA COLLEGE</div>
+          <div class="title-place">HAILAKANDI, ASSAM — 788151</div>
+          <div class="title-dept">DEPARTMENT OF MATHEMATICS</div>
+
+          <!-- Hand-drawn ornamental divider -->
+          <svg width="86%" height="26" viewBox="0 0 500 26" fill="none" style="margin: 10px auto 4px; display:block; color:var(--ink-heading);">
+            <path d="M 10 13 Q 125 9, 235 13 M 265 13 Q 375 17, 490 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 250 4 L 254 11 L 261 13 L 254 15 L 250 22 L 246 15 L 239 13 L 246 11 Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+          </svg>
+        </div>
+
+        <div style="width:100%;">
+          <div class="title-main-heading">
+            MATRICES &amp; REAL-WORLD<br/>ALGEBRAIC SYSTEMS
+          </div>
+          <div class="title-sub">A Project Report with Case-Based Applications</div>
+
+          <!-- Hand-drawn matrix bracket motif -->
+          <svg width="240" height="44" viewBox="0 0 240 44" fill="none" style="margin: 10px auto 4px; display:block; color:var(--ink-muted);">
+            <path d="M 30 10 L 18 10 L 18 36 L 30 36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 210 10 L 222 10 L 222 36 L 210 36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="120" y="28" text-anchor="middle" fill="currentColor" font-size="16" font-family="inherit">[ aᵢⱼ ]ₘₓₙ  •  Chapter 3</text>
+          </svg>
+
+          <!-- Hand-drawn divider -->
+          <svg width="86%" height="18" viewBox="0 0 500 18" fill="none" style="margin: 6px auto; display:block; color:var(--ink-heading);">
+            <path d="M 15 9 C 140 5, 360 13, 485 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="title-fulfill-box">
+          A PROJECT REPORT SUBMITTED IN PARTIAL FULFILLMENT FOR THE<br/>
+          HIGHER SECONDARY SECOND YEAR (SCIENCE) COURSE<br/>
+          ASSAM HIGHER SECONDARY EDUCATION COUNCIL (AHSEC)
+        </div>
+
+        <div class="title-cards-row">
+          <div class="title-card">
+            <div class="title-card-head">Submitted By:</div>
+            <div><strong>Student Name:</strong> Shilpona Das</div>
+            <div><strong>Roll No.:</strong> 42</div>
+            <div><strong>Class:</strong> HS 2nd Year (Science)</div>
+            <div><strong>Council:</strong> AHSEC</div>
+            <div><strong>Session:</strong> 2026–2027</div>
+          </div>
+
+          <div class="title-card">
+            <div class="title-card-head">Supervised By:</div>
+            <div><stron>your guider name</stron></strong></div>
+            <div><em>Associate Professor &amp; Head</em></div>
+            <div>Department of Mathematics</div>
+            <div>Srikishan Sarda College</div>
+            <div>Hailakandi, Assam</div>
+          </div>
+        </div>
+
+        <div style="width:100%;">
+          <svg width="45%" height="12" viewBox="0 0 240 12" fill="none" style="margin: 0 auto 4px; display:block; color:var(--ink-muted);">
+            <path d="M 10 6 Q 120 2, 230 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="title-session-foot">Academic Session 2026–2027</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: STUDENT DECLARATION ==================== -->
+    <section class="a4-page" id="p2">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h2 class="sec-title">Declaration by the Student</h2>
+
+        <p style="margin-top: 14px;">
+          I hereby declare that the project report entitled <strong>“Matrices &amp; Real-World Algebraic Systems”</strong>, submitted by me to the Department of Mathematics, Srikishan Sarda College, Hailakandi, Assam for the Higher Secondary Second Year (Science) examination under the Assam Higher Secondary Education Council (AHSEC), is an authentic record of my own work carried out under the supervision and guidance of <strong>Dr. A. H. Choudhury</strong>, Associate Professor and Head, Department of Mathematics.
+        </p>
+
+        <p style="margin-top: 12px;">
+          I further state that this project report, or any part of it, has not been submitted earlier to any other board, council, or university for the award of any diploma, degree, or academic recognition.
+        </p>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top: 64px; gap: 20px;">
+          <div>
+            <div><strong>Date:</strong> 12th December 2026</div>
+            <div><strong>Place:</strong> Hailakandi, Assam</div>
+          </div>
+          <div style="text-align:center; min-width: 210px;">
+            <div style="font-style:italic; font-size:1.15em; margin-bottom:2px;">Rahul Sharma</div>
+            <div style="border-top: 1.8px solid var(--ink-color); padding-top: 5px;">
+              <strong>Shilpona DAs</strong><br/>
+              Roll No.: 42<br/>
+              HS 2nd Year (Science)<br/>
+              AHSEC Reg. No.: 2026-AHSEC-MATH-042
+            </div>
+          </div>
+        </div>
+
+        <div class="hand-box" style="margin-top: 52px;">
+          <div class="viva-header">Note on Institutional Certificates</div>
+          <p style="margin:0;">
+            As per departmental guidelines, the official <em>Certificate of Guide</em> and <em>Certificate of Principal</em> issued by Srikishan Sarda College will be attached directly after this declaration page prior to final submission to the AHSEC external examiner.
+          </p>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 1</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: PROJECT INDEX & RUBRIC ==================== -->
+    <section class="a4-page" id="p3">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h2 class="sec-title">Project Index</h2>
+
+        <table class="hand-table">
+          <caption>Table 1: Table of Contents &amp; Section Mapping</caption>
+          <thead>
+            <tr>
+              <th style="width:14%;">Section</th>
+              <th style="width:70%;">Section Title</th>
+              <th style="width:16%;">Page No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>—</td><td>Title Page (Hand-Drawn) &amp; Student Declaration</td><td>Cover, 1</td></tr>
+            <tr><td>—</td><td>Project Index &amp; AHSEC Evaluation Scheme</td><td>2</td></tr>
+            <tr><td><strong>1</strong></td><td><strong>Introduction</strong></td><td>3</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Definitions &amp; Classification of Matrices</strong></td><td>3–4</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Theorems (with Full Proofs)</strong></td><td>5–6</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Methods &amp; Operational Algorithms</strong></td><td>7–8</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Solution of Problems</strong></td><td>8–12</td></tr>
+            <tr><td>5.1</td><td>Problem 1: Matrix Order Analysis &amp; Entry Construction</td><td>8</td></tr>
+            <tr><td>5.2</td><td>Problem 2: Matrix Equality &amp; Linear System Solution</td><td>9</td></tr>
+            <tr><td>5.3</td><td>Problem 3: Matrix Polynomial Evaluation ($A^2 - 5A + 6I$)</td><td>9</td></tr>
+            <tr><td>5.4</td><td>Problem 4: Symmetric &amp; Skew-Symmetric Decomposition</td><td>10</td></tr>
+            <tr><td>5.5</td><td>Problem 5: Real-World Business &amp; Financial Operations</td><td>11</td></tr>
+            <tr><td>5.6</td><td>Problem 6: Case-Based Study — Production &amp; Revenue Optimization</td><td>12</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Conclusion (Full Page Synthesis)</strong></td><td>13</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Bibliography</strong></td><td>14</td></tr>
+          </tbody>
+        </table>
+
+        <table class="hand-table" style="margin-top: 22px;">
+          <caption>Table 2: AHSEC Class XII Mathematics Project Evaluation Scheme (Total Marks: 20)</caption>
+          <thead>
+            <tr>
+              <th style="width:10%;">Sl. No.</th>
+              <th style="width:32%;">Evaluation Criteria</th>
+              <th style="width:16%;">Marks</th>
+              <th style="width:42%;">Assessment Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Relevance of the Topic</td><td>3</td><td>Connection to Syllabus &amp; Utility</td></tr>
+            <tr><td>2</td><td>Mathematical Content &amp; Rigor</td><td>6</td><td>Accuracy of Definitions &amp; Proofs</td></tr>
+            <tr><td>3</td><td>Presentation &amp; Creativity</td><td>3</td><td>Layout Structure &amp; Neatness</td></tr>
+            <tr><td>4</td><td>Viva-Voce Examination</td><td>8</td><td>Conceptual Clarity &amp; Defense</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>Maximum Marks</strong></td><td><strong>20</strong></td><td><strong>AHSEC Evaluation</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 2</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: INTRODUCTION & DEFINITIONS (1-10) ==================== -->
+    <section class="a4-page" id="p4">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h2 class="sec-title">1. Introduction</h2>
+        <div class="quote-line">“The essence of Mathematics lies in its freedom.” — GEORG CANTOR</div>
+
+        <p>
+          Matrices are among the most practical and versatile tools in modern mathematics. When solving systems of linear equations, writing out every variable repeatedly becomes tedious and error-prone; matrix notation condenses an entire system into a clean rectangular table of numbers, making calculations far simpler and more systematic.
+        </p>
+        <p>
+          Beyond solving linear equations, matrices play a central role in computer spreadsheets, business budgeting, sales forecasting, cryptography, computer graphics, genetics, economics, and industrial planning. Historically, the word <em>“matrix”</em> was coined in 1850 by James Joseph Sylvester, and in 1858 Arthur Cayley formalized matrix multiplication and inversion—turning matrices from a convenient bookkeeping format into a full branch of algebra. In this project, I have compiled the core definitions, theorems, step-by-step methods, NCERT problem solutions, and a case-based industrial study from Chapter 3 of our Class XII AHSEC Mathematics syllabus.
+        </p>
+
+        <h2 class="sec-title" style="margin-top: 10px;">2. Definitions</h2>
+        <p>The fundamental terms used in matrix algebra are defined below:</p>
+
+        <ol>
+          <li><strong>Matrix:</strong> An ordered rectangular array of numbers or functions. Each number or function in the array is called an <em>element</em> or <em>entry</em>. Matrices are denoted by capital letters such as $A, B, C, \dots$</li>
+          <li><strong>Order of a Matrix:</strong> A matrix having $m$ rows and $n$ columns is said to be of order $m \times n$ (read as “$m$ by $n$”). It contains $m \cdot n$ elements and is written as $A = [a_{ij}]_{m \times n}$, where $1 \le i \le m$ and $1 \le j \le n$.</li>
+          <li><strong>Row Matrix:</strong> A matrix that has only a single row, written in general as $B = [b_{ij}]_{1 \times n}$ of order $1 \times n$.</li>
+          <li><strong>Column Matrix:</strong> A matrix that has only a single column, written in general as $A = [a_{ij}]_{m \times 1}$ of order $m \times 1$.</li>
+          <li><strong>Square Matrix:</strong> A matrix in which the number of rows equals the number of columns ($m = n$) is called a square matrix of order $n$.</li>
+          <li><strong>Diagonal Matrix:</strong> A square matrix $B = [b_{ij}]_{n \times n}$ whose non-diagonal entries are all zero, i.e., $b_{ij} = 0$ whenever $i \neq j$.</li>
+          <li><strong>Scalar Matrix:</strong> A diagonal matrix in which every diagonal entry equals the same constant $k$, i.e., $b_{ij} = 0$ for $i \neq j$ and $b_{ij} = k$ for $i = j$.</li>
+          <li><strong>Identity Matrix:</strong> A square matrix where all principal diagonal entries are $1$ and all non-diagonal entries are $0$, denoted by $I_n$.</li>
+          <li><strong>Zero Matrix (Null Matrix):</strong> A matrix in which every entry is zero, denoted by $O$.</li>
+          <li><strong>Equality of Matrices:</strong> Two matrices $A = [a_{ij}]$ and $B = [b_{ij}]$ are equal ($A = B$) if and only if: (a) both have the same order, and (b) every entry of $A$ equals the corresponding entry of $B$ ($a_{ij} = b_{ij}$ for all $i, j$).</li>
+        </ol>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 3</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: DEFINITIONS (11-16) & TABLE 1 ==================== -->
+    <section class="a4-page" id="p5">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <ol start="11">
+          <li><strong>Transpose of a Matrix:</strong> If $A = [a_{ij}]_{m \times n}$, the matrix obtained by interchanging its rows and columns is called the transpose of $A$, denoted by $A'$ or $A^T$, of order $n \times m$.</li>
+          <li><strong>Symmetric Matrix:</strong> A square matrix $A$ is symmetric if $A' = A$, meaning $a_{ij} = a_{ji}$ for all $i, j$.</li>
+          <li><strong>Skew-Symmetric Matrix:</strong> A square matrix $A$ is skew-symmetric if $A' = -A$, meaning $a_{ij} = -a_{ji}$ for all $i, j$. Consequently, all principal diagonal entries must be zero ($a_{ii} = 0$).</li>
+          <li><strong>Invertible Matrix:</strong> For a square matrix $A$ of order $n$, if there exists another square matrix $B$ of order $n$ such that $AB = BA = I_n$, then $B$ is called the inverse of $A$ and is denoted by $A^{-1}$.</li>
+          <li><strong>Singular Matrix:</strong> A square matrix $A$ is singular if its determinant $|A| = 0$. Matrices with $|A| \neq 0$ are non-singular.</li>
+          <li><strong>Trace of a Matrix:</strong> The trace of a square matrix $A_{n \times n}$, denoted $\operatorname{tr}(A)$, is the sum of its principal diagonal elements: $\operatorname{tr}(A) = \sum_{i=1}^{n} a_{ii}$.</li>
+        </ol>
+
+        <table class="hand-table" style="margin-top: 10px;">
+          <caption>Table 1: Classification and Canonical Forms of Matrices</caption>
+          <thead>
+            <tr>
+              <th style="width:24%;">Matrix Type</th>
+              <th style="width:32%;">Mathematical Condition</th>
+              <th style="width:44%;">Canonical Structure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Row Matrix</td>
+              <td>Order $1 \times n$</td>
+              <td>$A = \begin{bmatrix} a_{11} & a_{12} & \dots & a_{1n} \end{bmatrix}$</td>
+            </tr>
+            <tr>
+              <td>Column Matrix</td>
+              <td>Order $m \times 1$</td>
+              <td>$B = \begin{bmatrix} b_{11} \\ b_{21} \\ \vdots \\ b_{m1} \end{bmatrix}$</td>
+            </tr>
+            <tr>
+              <td>Square Matrix</td>
+              <td>$m = n$</td>
+              <td>$C = \begin{bmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{bmatrix}_{2 \times 2}$</td>
+            </tr>
+            <tr>
+              <td>Diagonal Matrix</td>
+              <td>$a_{ij} = 0$ for $i \neq j$</td>
+              <td>$D = \begin{bmatrix} d_1 & 0 & 0 \\ 0 & d_2 & 0 \\ 0 & 0 & d_3 \end{bmatrix}$</td>
+            </tr>
+            <tr>
+              <td>Scalar Matrix</td>
+              <td>$a_{ii} = k,\; a_{ij} = 0\;(i \neq j)$</td>
+              <td>$S = \begin{bmatrix} k & 0 & 0 \\ 0 & k & 0 \\ 0 & 0 & k \end{bmatrix}$</td>
+            </tr>
+            <tr>
+              <td>Identity Matrix</td>
+              <td>$a_{ii} = 1,\; a_{ij} = 0\;(i \neq j)$</td>
+              <td>$I_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$</td>
+            </tr>
+            <tr>
+              <td>Symmetric Matrix</td>
+              <td>$A' = A \implies a_{ij} = a_{ji}$</td>
+              <td>$P = \begin{bmatrix} a & h & g \\ h & b & f \\ g & f & c \end{bmatrix}$</td>
+            </tr>
+            <tr>
+              <td>Skew-Symmetric</td>
+              <td>$A' = -A \implies a_{ii} = 0$</td>
+              <td>$Q = \begin{bmatrix} 0 & e & f \\ -e & 0 & g \\ -f & -g & 0 \end{bmatrix}$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 4</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: THEOREMS 1 & 2 ==================== -->
+    <section class="a4-page" id="p6">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h2 class="sec-title">3. Theorems (with Full Proofs)</h2>
+        <p>Below are the key theorems of matrix algebra from NCERT Chapter 3 along with their complete proofs:</p>
+
+        <h3 class="sub-title">Theorem 1: Algebraic Properties of Matrix Transposition</h3>
+        <p><strong>Statement:</strong> For any matrices $A$ and $B$ of suitable orders:</p>
+        <div class="math-grid-2">
+          <div>(i) $(A')' = A$</div>
+          <div>(ii) $(kA)' = kA'$ (where $k$ is any scalar)</div>
+          <div>(iii) $(A + B)' = A' + B'$</div>
+          <div>(iv) $(AB)' = B'A'$ (Reversal Law)</div>
+        </div>
+
+        <p style="margin-top:6px;"><strong>Proof of (iv):</strong> Let $A = [a_{ij}]_{m \times n}$ and $B = [b_{jk}]_{n \times p}$. Then the product $C = AB$ is of order $m \times p$, where:</p>
+        <div class="math-block">
+          $$c_{ik} = \sum_{j=1}^{n} a_{ij} b_{jk}$$
+        </div>
+        <p>The $(k, i)$-th element of $(AB)'$ equals the $(i, k)$-th element of $AB$, which is $c_{ik}$.</p>
+        <p>Now consider $B' = [b'_{ji}]_{p \times n}$ where $b'_{ji} = b_{ij}$, and $A' = [a'_{kj}]_{n \times m}$ where $a'_{kj} = a_{jk}$. The $(k, i)$-th element of $B'A'$ is:</p>
+        <div class="math-block">
+          $$(B'A')_{ki} = \sum_{j=1}^{n} b'_{kj} a'_{ji} = \sum_{j=1}^{n} b_{jk} a_{ij} = \sum_{j=1}^{n} a_{ij} b_{jk} = c_{ik}$$
+        </div>
+        <p>Since the $(k, i)$-th entry of $(AB)'$ equals the $(k, i)$-th entry of $B'A'$ for all $k$ and $i$, we conclude:</p>
+        <div class="math-block">
+          $$(AB)' = B'A'$$
+        </div>
+        <span class="qed">□</span><div class="clear"></div>
+
+        <h3 class="sub-title">Theorem 2: Symmetry Properties of Real Square Matrices</h3>
+        <p><strong>Statement:</strong> For any square matrix $A$ with real number entries, $A + A'$ is a symmetric matrix and $A - A'$ is a skew-symmetric matrix.</p>
+        <p><strong>Proof:</strong> Let $B = A + A'$. Taking the transpose on both sides:</p>
+        <div class="math-block">
+          $$B' = (A + A')' = A' + (A')' = A' + A = A + A' = B \quad (\text{since matrix addition is commutative})$$
+        </div>
+        <p>Since $B' = B$, $B = A + A'$ is a <strong>symmetric matrix</strong>.</p>
+        <p>Next, let $C = A - A'$. Taking the transpose on both sides:</p>
+        <div class="math-block">
+          $$C' = (A - A')' = A' - (A')' = A' - A = -(A - A') = -C$$
+        </div>
+        <p>Since $C' = -C$, $C = A - A'$ is a <strong>skew-symmetric matrix</strong>. <span class="qed">□</span></p>
+        <div class="clear"></div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 5</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: THEOREMS 3, 4, 5 ==================== -->
+    <section class="a4-page" id="p7">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h3 class="sub-title">Theorem 3: Unique Decomposition Theorem</h3>
+        <p><strong>Statement:</strong> Any square matrix $A$ can be uniquely expressed as the sum of a symmetric matrix and a skew-symmetric matrix.</p>
+        <p><strong>Proof:</strong> Let $A$ be a square matrix. We can algebraically rewrite $A$ as:</p>
+        <div class="math-block">
+          $$A = \frac{1}{2}(A + A') + \frac{1}{2}(A - A')$$
+        </div>
+        <p>By Theorem 2, $P = \frac{1}{2}(A + A')$ is symmetric ($P' = P$), and $Q = \frac{1}{2}(A - A')$ is skew-symmetric ($Q' = -Q$). Thus, $A = P + Q$.</p>
+        <p>To check uniqueness, suppose $A = R + S$, where $R$ is symmetric ($R' = R$) and $S$ is skew-symmetric ($S' = -S$). Taking the transpose:</p>
+        <div class="math-block">
+          $$A' = (R + S)' = R' + S' = R - S$$
+        </div>
+        <p>Adding $A$ and $A'$ gives $A + A' = 2R \implies R = \frac{1}{2}(A + A') = P$. Subtracting $A'$ from $A$ gives $A - A' = 2S \implies S = \frac{1}{2}(A - A') = Q$. Hence, the decomposition $A = P + Q$ is strictly unique. <span class="qed">□</span></p>
+        <div class="clear"></div>
+
+        <h3 class="sub-title">Theorem 4: Uniqueness of Matrix Inverse</h3>
+        <p><strong>Statement:</strong> The inverse of a square matrix, if it exists, is unique.</p>
+        <p><strong>Proof:</strong> Let $A = [a_{ij}]$ be a square matrix of order $m$. Suppose, if possible, that $B$ and $C$ are two distinct inverses of $A$. Then:</p>
+        <div class="math-block">
+          $$AB = BA = I \quad \text{--- (1)} \qquad \text{and} \qquad AC = CA = I \quad \text{--- (2)}$$
+        </div>
+        <p>Using the associative property of matrix multiplication:</p>
+        <div class="math-block">
+          $$B = BI = B(AC) = (BA)C = IC = C$$
+        </div>
+        <p>Thus $B = C$, proving that the inverse of any square matrix is unique. <span class="qed">□</span></p>
+        <div class="clear"></div>
+
+        <h3 class="sub-title">Theorem 5: Reversal Law for Inverses</h3>
+        <p><strong>Statement:</strong> If $A$ and $B$ are invertible matrices of the same order, then $(AB)^{-1} = B^{-1}A^{-1}$.</p>
+        <p><strong>Proof:</strong> By definition, a matrix $X$ is the inverse of $AB$ if $(AB)X = X(AB) = I$. Consider:</p>
+        <div class="math-block">
+          $$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A(I)A^{-1} = AA^{-1} = I$$
+        </div>
+        <p>Similarly, from the left:</p>
+        <div class="math-block">
+          $$(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1}(I)B = B^{-1}B = I$$
+        </div>
+        <p>Since $(AB)(B^{-1}A^{-1}) = (B^{-1}A^{-1})(AB) = I$, by uniqueness of the inverse we get $(AB)^{-1} = B^{-1}A^{-1}$. <span class="qed">□</span></p>
+        <div class="clear"></div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: METHODS 1 TO 5 ==================== -->
+    <section class="a4-page" id="p8">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h2 class="sec-title">4. Methods &amp; Operational Algorithms</h2>
+        <p>The standard step-by-step methods used for solving matrix problems in Class XII are summarized below:</p>
+
+        <h3 class="sub-title">Method 1: Matrix Entry Construction Method</h3>
+        <p>To construct an $m \times n$ matrix $A = [a_{ij}]$ from a given formula $a_{ij} = f(i, j)$:</p>
+        <ol>
+          <li>Write out a general $m \times n$ array of empty positions.</li>
+          <li>Calculate $a_{ij}$ for each index pair $(i, j)$ where $i \in \{1, \dots, m\}$ and $j \in \{1, \dots, n\}$.</li>
+          <li>Place each calculated value in its matching row and column.</li>
+        </ol>
+
+        <h3 class="sub-title">Method 2: Solving Linear Systems via Matrix Equality</h3>
+        <p>To find unknown variables from an equation $A = B$:</p>
+        <ol>
+          <li>Confirm that $A$ and $B$ have the exact same order.</li>
+          <li>Equate corresponding entries: $a_{ij} = b_{ij}$.</li>
+          <li>Solve the resulting simultaneous algebraic equations by substitution or elimination.</li>
+        </ol>
+
+        <h3 class="sub-title">Method 3: Row-by-Column Matrix Multiplication</h3>
+        <p>To compute $C = AB$ for $A_{m \times n}$ and $B_{n \times p}$:</p>
+        <ol>
+          <li>Check compatibility: the number of columns in $A$ must equal the number of rows in $B$ ($n$).</li>
+          <li>Each entry $c_{ik}$ is the dot product of row $i$ of $A$ and column $k$ of $B$:
+            $$c_{ik} = a_{i1}b_{1k} + a_{i2}b_{2k} + \dots + a_{in}b_{nk} = \sum_{j=1}^{n} a_{ij}b_{jk}$$
+          </li>
+        </ol>
+
+        <h3 class="sub-title">Method 4: Matrix Polynomial Evaluation</h3>
+        <p>To evaluate an expression $f(A) = c_k A^k + \dots + c_1 A + c_0 I$:</p>
+        <ol>
+          <li>Compute required powers step-by-step ($A^2 = A \cdot A$, $A^3 = A^2 \cdot A$).</li>
+          <li>Multiply each matrix power by its scalar coefficient, and scale the identity matrix $I$ by $c_0$.</li>
+          <li>Add or subtract corresponding entries to obtain the final matrix.</li>
+        </ol>
+
+        <h3 class="sub-title">Method 5: Symmetric &amp; Skew-Symmetric Decomposition</h3>
+        <p>To write any square matrix $B$ as $P + Q$:</p>
+        <ol>
+          <li>Find $B'$ by interchanging rows and columns of $B$.</li>
+          <li>Compute $P = \frac{1}{2}(B + B')$ and $Q = \frac{1}{2}(B - B')$.</li>
+          <li>Verify that $P' = P$, $Q' = -Q$, and $P + Q = B$.</li>
+        </ol>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 7</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: METHOD 6 & PROBLEM 1 ==================== -->
+    <section class="a4-page" id="p9">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h3 class="sub-title">Method 6: Real-World Business &amp; Case-Based Formulation</h3>
+        <p>To solve commercial revenue, cost, or inventory problems with matrices:</p>
+        <ol>
+          <li>Arrange item quantities as a Row Matrix $Q = \begin{bmatrix} q_1 & q_2 & \dots & q_n \end{bmatrix}_{1 \times n}$.</li>
+          <li>Arrange unit prices or costs as a Column Matrix $P = \begin{bmatrix} p_1 & p_2 & \dots & p_n \end{bmatrix}^T_{n \times 1}$.</li>
+          <li>Multiply $M = Q \cdot P = [q_1p_1 + q_2p_2 + \dots + q_np_n]_{1 \times 1}$ to obtain the total amount.</li>
+        </ol>
+
+        <h2 class="sec-title" style="margin-top: 12px;">5. Solution of Problems</h2>
+        <h3 class="sub-title">5.1 Problem 1: Matrix Order Analysis &amp; Entry Construction</h3>
+        <p><em>Source: NCERT Chapter 3, Section 3.2, Example 3 &amp; Exercise 3.1 Q2</em></p>
+        <p><strong>Question:</strong> Construct a $3 \times 2$ matrix $A = [a_{ij}]$ whose elements are given by $a_{ij} = \frac{1}{2}|i - 3j|$. Also, state all possible orders a matrix can have if it contains $24$ elements.</p>
+
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>For a matrix of order $m \times n$, total elements $= m \cdot n = 24$. The possible ordered natural pairs $(m, n)$ are:
+            $$(1, 24),\; (24, 1),\; (2, 12),\; (12, 2),\; (3, 8),\; (8, 3),\; (4, 6),\; (6, 4)$$
+            Hence, there are <strong>8 possible orders</strong>.
+          </li>
+          <li>General $3 \times 2$ matrix structure:
+            $$A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \\ a_{31} & a_{32} \end{bmatrix}$$
+          </li>
+          <li>Evaluating each entry using $a_{ij} = \frac{1}{2}|i - 3j|$:
+            $$\begin{aligned}
+            a_{11} &= \frac{1}{2}|1 - 3(1)| = 1, & a_{12} &= \frac{1}{2}|1 - 3(2)| = \frac{5}{2} \\
+            a_{21} &= \frac{1}{2}|2 - 3(1)| = \frac{1}{2}, & a_{22} &= \frac{1}{2}|2 - 3(2)| = 2 \\
+            a_{31} &= \frac{1}{2}|3 - 3(1)| = 0, & a_{32} &= \frac{1}{2}|3 - 3(2)| = \frac{3}{2}
+            \end{aligned}$$
+          </li>
+          <li>Therefore, the required matrix is:
+            $$A = \begin{bmatrix} 1 & 5/2 \\ 1/2 & 2 \\ 0 & 3/2 \end{bmatrix}$$
+          </li>
+        </ol>
+
+        <div class="viva-box">
+          <div class="viva-header">Viva-Voce Key: Order &amp; Entry Indexing</div>
+          <div><strong>How does entry formula indexing determine matrix structure?</strong> The row index $i$ and column index $j$ fix the exact position of each entry, while the modulus $|i - 3j|$ ensures every entry stays non-negative.</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10: PROBLEM 2 & PROBLEM 3 ==================== -->
+    <section class="a4-page" id="p10">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h3 class="sub-title">5.2 Problem 2: Matrix Equality &amp; Linear System Solution</h3>
+        <p><em>Source: NCERT Chapter 3, Section 3.3.1, Example 5 / Exercise 3.1 Q7</em></p>
+        <p><strong>Question:</strong> Find the values of $a, b, c,$ and $d$ from the matrix equation:</p>
+        <div class="math-block">
+          $$\begin{bmatrix} 2a + b & a - 2b \\ 5c - d & 4c + 3d \end{bmatrix} = \begin{bmatrix} 4 & -3 \\ 11 & 24 \end{bmatrix}$$
+        </div>
+
+        <p><strong>Solution:</strong> Since both matrices are of order $2 \times 2$, equating corresponding entries gives:</p>
+        <div class="math-grid-2" style="padding: 2px 14px;">
+          <div>$2a + b = 4 \quad \text{--- (1)}$</div>
+          <div>$a - 2b = -3 \quad \text{--- (2)}$</div>
+          <div>$5c - d = 11 \quad \text{--- (3)}$</div>
+          <div>$4c + 3d = 24 \quad \text{--- (4)}$</div>
+        </div>
+        <p style="margin-top:4px;">From equation (2), $a = 2b - 3$. Substituting this into (1):</p>
+        <div class="math-block">
+          $$2(2b - 3) + b = 4 \implies 5b - 6 = 4 \implies 5b = 10 \implies \mathbf{b = 2}$$
+        </div>
+        <p>Putting $b = 2$ back, $a = 2(2) - 3 \implies \mathbf{a = 1}$.</p>
+        <p>From equation (3), $d = 5c - 11$. Substituting this into (4):</p>
+        <div class="math-block">
+          $$4c + 3(5c - 11) = 24 \implies 19c - 33 = 24 \implies 19c = 57 \implies \mathbf{c = 3}$$
+        </div>
+        <p>Putting $c = 3$ back, $d = 5(3) - 11 \implies \mathbf{d = 4}$. Thus, $\mathbf{a = 1,\; b = 2,\; c = 3,\; d = 4}$.</p>
+
+        <div class="viva-box">
+          <div class="viva-header">Viva-Voce Key: Matrix Equality</div>
+          <div><strong>When are two matrices equal?</strong> Only when they have the same order and every corresponding entry matches ($a_{ij} = b_{ij}$), turning a matrix equation into linear algebraic equations.</div>
+        </div>
+
+        <h3 class="sub-title" style="margin-top: 14px;">5.3 Problem 3: Matrix Polynomial Identity Evaluation</h3>
+        <p><em>Source: NCERT Chapter 3, Section 3.4.6, Exercise 3.2 Q15</em></p>
+        <p><strong>Question:</strong> Find $A^2 - 5A + 6I$, if $A = \begin{bmatrix} 2 & 0 & 1 \\ 2 & 1 & 3 \\ 1 & -1 & 0 \end{bmatrix}$.</p>
+
+        <p><strong>Solution:</strong></p>
+        <div class="math-block">
+          $$A^2 = A \cdot A = \begin{bmatrix} 2 & 0 & 1 \\ 2 & 1 & 3 \\ 1 & -1 & 0 \end{bmatrix}\begin{bmatrix} 2 & 0 & 1 \\ 2 & 1 & 3 \\ 1 & -1 & 0 \end{bmatrix} = \begin{bmatrix} 5 & -1 & 2 \\ 9 & 2 & 5 \\ 0 & -1 & -2 \end{bmatrix}$$
+        </div>
+        <div class="math-block">
+          $$-5A = \begin{bmatrix} -10 & 0 & -5 \\ -10 & -5 & -15 \\ -5 & 5 & 0 \end{bmatrix}, \qquad 6I_3 = \begin{bmatrix} 6 & 0 & 0 \\ 0 & 6 & 0 \\ 0 & 0 & 6 \end{bmatrix}$$
+        </div>
+        <div class="math-block">
+          $$A^2 - 5A + 6I = \begin{bmatrix} 5-10+6 & -1+0+0 & 2-5+0 \\ 9-10+0 & 2-5+6 & 5-15+0 \\ 0-5+0 & -1+5+0 & -2+0+6 \end{bmatrix} = \begin{bmatrix} 1 & -1 & -3 \\ -1 & 1 & -10 \\ -5 & 4 & 4 \end{bmatrix}$$
+        </div>
+
+        <div class="viva-box">
+          <div class="viva-header">Viva-Voce Key: Matrix Polynomial</div>
+          <div><strong>Why is $6I$ added instead of the scalar $6$?</strong> Matrix addition requires matching dimensions, so the scalar $6$ is multiplied by the $3 \times 3$ identity matrix $I_3$.</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 9</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11: PROBLEM 4 ==================== -->
+    <section class="a4-page" id="p11">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h3 class="sub-title">5.4 Problem 4: Symmetric &amp; Skew-Symmetric Matrix Decomposition</h3>
+        <p><em>Source: NCERT Chapter 3, Section 3.6, Example 22 / Theorem 3</em></p>
+        <p><strong>Question:</strong> Express $B = \begin{bmatrix} 2 & -2 & -4 \\ -1 & 3 & 4 \\ 1 & -2 & -3 \end{bmatrix}$ as the sum of a symmetric and a skew-symmetric matrix.</p>
+
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>First, find the transpose of $B$:
+            $$B' = \begin{bmatrix} 2 & -1 & 1 \\ -2 & 3 & -2 \\ -4 & 4 & -3 \end{bmatrix}$$
+          </li>
+          <li>Compute the symmetric component $P = \frac{1}{2}(B + B')$:
+            $$P = \frac{1}{2}\begin{bmatrix} 4 & -3 & -3 \\ -3 & 6 & 2 \\ -3 & 2 & -6 \end{bmatrix} = \begin{bmatrix} 2 & -3/2 & -3/2 \\ -3/2 & 3 & 1 \\ -3/2 & 1 & -3 \end{bmatrix}$$
+            Here, $P' = P$, so $P$ is symmetric.
+          </li>
+          <li>Compute the skew-symmetric component $Q = \frac{1}{2}(B - B')$:
+            $$Q = \frac{1}{2}\begin{bmatrix} 0 & -1 & -5 \\ 1 & 0 & 6 \\ 5 & -6 & 0 \end{bmatrix} = \begin{bmatrix} 0 & -1/2 & -5/2 \\ 1/2 & 0 & 3 \\ 5/2 & -3 & 0 \end{bmatrix}$$
+            Here, $Q' = -Q$ and all diagonal elements are zero, so $Q$ is skew-symmetric.
+          </li>
+          <li>Verification ($P + Q = B$):
+            $$P + Q = \begin{bmatrix} 2 & -3/2 & -3/2 \\ -3/2 & 3 & 1 \\ -3/2 & 1 & -3 \end{bmatrix} + \begin{bmatrix} 0 & -1/2 & -5/2 \\ 1/2 & 0 & 3 \\ 5/2 & -3 & 0 \end{bmatrix} = \begin{bmatrix} 2 & -2 & -4 \\ -1 & 3 & 4 \\ 1 & -2 & -3 \end{bmatrix} = B$$
+          </li>
+        </ol>
+
+        <div class="viva-box" style="margin-top: 20px;">
+          <div class="viva-header">Viva-Voce Key: Decomposition Theorem</div>
+          <div><strong>Why do skew-symmetric matrices always have zero diagonal entries?</strong> By definition $q_{ij} = -q_{ji}$. For diagonal elements $i = j$, we get $q_{ii} = -q_{ii} \implies 2q_{ii} = 0 \implies q_{ii} = 0$.</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12: PROBLEM 5 & TABLE 2 ==================== -->
+    <section class="a4-page" id="p12">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h3 class="sub-title">5.5 Problem 5: Real-World Business &amp; Financial Operations</h3>
+        <p><em>Source: NCERT Chapter 3, Section 3.4.4, Exercise 3.2 Q19</em></p>
+        <p><strong>Question:</strong> A trust fund has Rs $30,000$ that must be invested in two types of bonds. The first bond pays $5\%$ interest per year, and the second pays $7\%$ interest per year. Using matrix multiplication, determine how to divide Rs $30,000$ to obtain an annual total interest of Rs $1,800$.</p>
+
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>Let the investment in the first bond be $x$. Then the investment in the second bond is $30000 - x$.</li>
+          <li>Investment Row Matrix: $A = \begin{bmatrix} x & 30000 - x \end{bmatrix}_{1 \times 2}$.</li>
+          <li>Interest Rate Column Matrix: $B = \begin{bmatrix} 0.05 \\ 0.07 \end{bmatrix}_{2 \times 1}$.</li>
+          <li>Setting up the matrix product $A \cdot B = [1800]$:
+            $$\begin{bmatrix} x & 30000 - x \end{bmatrix} \begin{bmatrix} 0.05 \\ 0.07 \end{bmatrix} = [1800]$$
+            $$0.05x + 0.07(30000 - x) = 1800 \implies 0.05x + 2100 - 0.07x = 1800$$
+            $$-0.02x = -300 \implies x = \frac{300}{0.02} = \mathbf{15000}$$
+          </li>
+          <li>Hence, the trust fund should invest <strong>Rs 15,000</strong> in the first bond and <strong>Rs 15,000</strong> in the second bond.</li>
+        </ol>
+
+        <table class="hand-table" style="margin-top: 28px;">
+          <caption>Table 2: Comparative Summary of Core Matrix Operations</caption>
+          <thead>
+            <tr>
+              <th style="width:24%;">Operation</th>
+              <th style="width:32%;">Dimensional Rule</th>
+              <th style="width:44%;">Key Algebraic Property</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Addition ($A + B$)</td>
+              <td>Same Order ($m \times n$)</td>
+              <td>Commutative: $A + B = B + A$</td>
+            </tr>
+            <tr>
+              <td>Scalar Mult. ($kA$)</td>
+              <td>Any Order ($m \times n$)</td>
+              <td>Distributive: $k(A + B) = kA + kB$</td>
+            </tr>
+            <tr>
+              <td>Matrix Mult. ($AB$)</td>
+              <td>Inner Match ($\text{Cols}_A = \text{Rows}_B$)</td>
+              <td>Non-Commutative: $AB \neq BA$ in general</td>
+            </tr>
+            <tr>
+              <td>Transpose ($A'$)</td>
+              <td>$m \times n \to n \times m$</td>
+              <td>Reversal Law: $(AB)' = B'A'$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 13: PROBLEM 6 (CASE-BASED STUDY) ==================== -->
+    <section class="a4-page" id="p13">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h3 class="sub-title">5.6 Problem 6: Case-Based Study — Production, Inventory &amp; Profit Optimization</h3>
+
+        <div class="case-box">
+          <div class="case-banner">Case Study: Automotive Manufacturing Plant Production &amp; Revenue Optimization</div>
+          <p>
+            A regional manufacturing enterprise in Assam produces three models of electric vehicles: <strong>Model X (Sedan)</strong>, <strong>Model Y (SUV)</strong>, and <strong>Model Z (Hatchback)</strong>. Monthly production (in units) across two factory units in <strong>Guwahati (Factory I)</strong> and <strong>Silchar (Factory II)</strong> is given by Matrix $P$:
+          </p>
+          <div class="math-block">
+            $$P = \begin{bmatrix} 400 & 300 & 200 \\ 500 & 200 & 400 \end{bmatrix} \begin{array}{l} \leftarrow \text{Factory I (Guwahati)} \\ \leftarrow \text{Factory II (Silchar)} \end{array}$$
+          </div>
+          <p>
+            Selling prices per unit for Models X, Y, and Z are Rs $10,000$, Rs $15,000$, and Rs $8,000$ respectively; production costs per unit are Rs $7,000$, Rs $11,000$, and Rs $5,000$ respectively.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Questions:</strong> (i) Write Selling Price matrix $S$ and Cost matrix $C$. (ii) Find Total Monthly Gross Revenue for each factory. (iii) Compute the Monthly Net Profit matrix $N$ and overall enterprise profit.
+          </p>
+        </div>
+
+        <p><strong>Part (i):</strong> Price and Cost Column Matrices:</p>
+        <div class="math-block">
+          $$S = \begin{bmatrix} 10000 \\ 15000 \\ 8000 \end{bmatrix}_{3 \times 1}, \qquad C = \begin{bmatrix} 7000 \\ 11000 \\ 5000 \end{bmatrix}_{3 \times 1}$$
+        </div>
+
+        <p><strong>Part (ii):</strong> Total Gross Revenue Matrix $R = P \cdot S$:</p>
+        <div class="math-block">
+          $$R = \begin{bmatrix} 400 & 300 & 200 \\ 500 & 200 & 400 \end{bmatrix}_{2 \times 3} \begin{bmatrix} 10000 \\ 15000 \\ 8000 \end{bmatrix}_{3 \times 1} = \begin{bmatrix} 4000000 + 4500000 + 1600000 \\ 5000000 + 3000000 + 3200000 \end{bmatrix} = \begin{bmatrix} 1,01,00,000 \\ 1,12,00,000 \end{bmatrix}$$
+        </div>
+        <p>Factory I Revenue $= \text{Rs } 1.01\text{ Cr}$, and Factory II Revenue $= \text{Rs } 1.12\text{ Cr}$.</p>
+
+        <p><strong>Part (iii):</strong> Per-unit Profit $U = S - C = \begin{bmatrix} 3000 & 4000 & 3000 \end{bmatrix}^T$, so Net Profit $N = P \cdot U$:</p>
+        <div class="math-block">
+          $$N = \begin{bmatrix} 400 & 300 & 200 \\ 500 & 200 & 400 \end{bmatrix}\begin{bmatrix} 3000 \\ 4000 \\ 3000 \end{bmatrix} = \begin{bmatrix} 1200000 + 1200000 + 600000 \\ 1500000 + 800000 + 1200000 \end{bmatrix} = \begin{bmatrix} 30,00,000 \\ 35,00,000 \end{bmatrix}$$
+        </div>
+        <p>Factory I Net Profit $= \text{Rs } 30\text{ Lakhs}$, Factory II Net Profit $= \text{Rs } 35\text{ Lakhs}$. Total Monthly Profit $= \mathbf{\text{Rs } 65,00,000\text{ (Rs 65 Lakhs)}}$.</p>
+
+        <div class="viva-box">
+          <div class="viva-header">Viva-Voce Key: Industrial Matrix Algebra</div>
+          <div><strong>How does matrix multiplication simplify multi-branch accounting?</strong> A single product $P_{2 \times 3} \cdot S_{3 \times 1} = R_{2 \times 1}$ computes revenue for multiple factories and vehicle models simultaneously without repeating separate equations.</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 12</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 14: FULL-PAGE CONCLUSION ==================== -->
+    <section class="a4-page" id="p14">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h2 class="sec-title">6. Conclusion</h2>
+
+          <p style="margin-top: 8px;">
+            Working through this project on <strong>Chapter 3: Matrices</strong> has helped me see matrices not just as rectangular grids of numbers in a textbook, but as a clean and dependable language for organizing complex calculations. Starting from James Joseph Sylvester’s early notation in 1850 and Arthur Cayley’s algebraic rules in 1858, matrix theory grew out of a practical need: solving large systems of linear equations without getting lost in long algebraic steps.
+          </p>
+
+          <h3 class="sub-title">Structural &amp; Theoretical Takeaways</h3>
+          <p>
+            In the first part of this report, compiling the sixteen core definitions and their canonical structures showed how every special matrix—whether diagonal, scalar, identity, symmetric, or skew-symmetric—carries built-in symmetry that cuts down computation. Proving the fundamental theorems in Section 3 reinforced why these rules hold in general rather than only for small $2 \times 2$ examples:
+          </p>
+          <ul>
+            <li><strong>Transpose &amp; Inverse Reversal Laws:</strong> Both $(AB)' = B'A'$ and $(AB)^{-1} = B^{-1}A^{-1}$ reverse the order of multiplication, reminding us that matrix multiplication is generally non-commutative ($AB \neq BA$).</li>
+            <li><strong>Unique Symmetric &amp; Skew-Symmetric Splitting:</strong> Theorem 3 proves that any square matrix $A$ can be broken down in exactly one way into a symmetric part $P = \frac{1}{2}(A + A')$ and a skew-symmetric part $Q = \frac{1}{2}(A - A')$, where every diagonal entry of $Q$ vanishes ($q_{ii} = 0$).</li>
+            <li><strong>Uniqueness of Inverse:</strong> Knowing that a non-singular square matrix has at most one inverse guarantees consistent solutions when solving linear systems.</li>
+          </ul>
+
+          <h3 class="sub-title">Connecting NCERT Problems to Real-World Applications</h3>
+          <p>
+            Solving the NCERT problems alongside the Assam-based Electric Vehicle Case Study bridged pure algebra and everyday decision-making. In Problem 5, a two-bond investment problem reduced cleanly to a single row-by-column product $A \cdot B = [1800]$. In Problem 6, multiplying the $2 \times 3$ production matrix $P$ of the Guwahati and Silchar plants by the $3 \times 1$ price and profit vectors immediately yielded factory-wise revenues (Rs $1.01\text{ Cr}$ and Rs $1.12\text{ Cr}$) and total monthly net profit (Rs $65\text{ Lakhs}$). If a plant adds a fourth vehicle model or opens a third unit in Dibrugarh, the exact same formula $N = P \cdot (S - C)$ works without rewriting the entire calculation.
+          </p>
+
+          <h3 class="sub-title">Personal Reflection &amp; Future Scope</h3>
+          <p>
+            Overall, preparing this project strengthened my confidence in handling matrix operations, spotting dimensional compatibility ($\text{Cols}_A = \text{Rows}_B$) before multiplying, and defending the reasoning behind steps such as using $6I_3$ instead of a bare scalar $6$ in matrix polynomials. Beyond the Class XII AHSEC board examination, matrix algebra forms the backbone of 3D computer graphics, engineering simulations, cryptography, economics, and modern machine learning—making this chapter an essential foundation for higher studies in science and technology.
+          </p>
+        </div>
+
+        <div class="hand-box" style="margin-top: 10px;">
+          <div class="viva-header">Final Project Summary Check</div>
+          <div>All 6 NCERT &amp; Case-Based problems verified • Proofs complete • Ready for AHSEC Viva-Voce &amp; Submission.</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 13</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 15: BIBLIOGRAPHY ==================== -->
+    <section class="a4-page" id="p15">
+      <div class="page-header">
+        <span>AHSEC Curriculum — Case-Based Edition</span>
+        <span>Class XII Mathematics Project: Chapter 3 (Matrices)</span>
+      </div>
+
+      <div class="page-body">
+        <h2 class="sec-title">7. Bibliography</h2>
+        <p style="margin-top: 10px;">The following textbooks, institutional guidelines, and reference works were consulted while preparing this project report:</p>
+
+        <ol style="margin-top: 14px; line-height: 1.85;">
+          <li><strong>NCERT:</strong> <em>Mathematics Textbook for Class XII, Part-I</em> (Chapter 3: Matrices), Publication Department, National Council of Educational Research and Training, New Delhi, 2025–26 Edition.</li>
+          <li><strong>AHSEC:</strong> <em>Mathematics Syllabus and Project Guidelines for Higher Secondary 2nd Year (Science)</em>, Assam Higher Secondary Education Council, Guwahati, Assam.</li>
+          <li><strong>Srikishan Sarda College Format Guide:</strong> <em>Standardized Format for Class XII Mathematics Project Reports</em>, Department of Mathematics, Hailakandi, Assam.</li>
+          <li><strong>Cayley, Arthur (1858):</strong> <em>A Memoir on the Theory of Matrices</em>, Philosophical Transactions of the Royal Society of London, Vol. 148, pp. 17–37.</li>
+          <li><strong>Lipschutz, S. &amp; Lipson, M. (2018):</strong> <em>Schaum’s Outline of Linear Algebra</em>, 6th Edition, McGraw-Hill Education.</li>
+        </ol>
+
+        <div class="hand-box" style="margin-top: 48px; text-align:center;">
+          <div style="font-size: 1.15em; font-weight:700; color:var(--ink-heading);">— End of Project Report —</div>
+          <div style="margin-top:4px;">Submitted by Shilpona Das(Roll No. 42) • Department of Mathematics, Srikishan Sarda College</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Department of Mathematics, S. S. College</span>
+        <span>Page 14</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function setActiveInGroup(btn) {
+      const siblings = btn.parentElement.querySelectorAll('.btn');
+      siblings.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setFont(btn) {
+      setActiveInGroup(btn);
+      const font = btn.getAttribute('data-font');
+      document.documentElement.style.setProperty('--hand-font', font);
+      showToast('Handwriting changed to ' + btn.textContent.trim());
+    }
+
+    function setInk(btn, ink, heading, muted) {
+      setActiveInGroup(btn);
+      document.documentElement.style.setProperty('--ink-color', ink);
+      document.documentElement.style.setProperty('--ink-heading', heading);
+      document.documentElement.style.setProperty('--ink-muted', muted);
+      showToast('Ink color updated: ' + btn.textContent.trim());
+    }
+
+    function setPaper(btn, cls) {
+      setActiveInGroup(btn);
+      document.body.classList.remove('paper-white', 'paper-margin', 'paper-ruled', 'paper-dotted');
+      document.body.classList.add(cls);
+      showToast('A4 Paper style: ' + btn.textContent.trim());
+    }
+
+    function setSize(btn, size, lh) {
+      setActiveInGroup(btn);
+      document.documentElement.style.setProperty('--base-size', size);
+      document.documentElement.style.setProperty('--line-height', lh);
+      showToast('Text size: ' + btn.textContent.trim());
+    }
+
+    function toggleHumanAccent(btn) {
+      const on = document.body.classList.toggle('human-accent');
+      btn.classList.toggle('active', on);
+      btn.textContent = 'Human Accent: ' + (on ? 'ON' : 'OFF');
+      showToast(on ? 'Human handwriting accent enabled' : 'Aligned layout enabled');
+    }
+
+    function toggleEditMode(btn) {
+      const isEditing = btn.classList.toggle('active');
+      btn.textContent = 'Edit Text: ' + (isEditing ? 'ON' : 'OFF');
+      document.querySelectorAll('.a4-page').forEach(page => {
+        page.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+      });
+      showToast(isEditing ? 'Edit Mode ON — Click any text on the A4 pages to edit' : 'Edit Mode OFF');
+    }
+
+    function jumpToPage(id) {
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
